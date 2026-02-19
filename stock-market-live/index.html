@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard - Live Data</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>📊 StockHub</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="icon">📈</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="watchlist">
+                <span class="icon">⭐</span>
+                <span>Watchlist</span>
+            </a>
+            <a href="#" class="nav-item" data-page="news">
+                <span class="icon">📰</span>
+                <span>Market News</span>
+            </a>
+        </nav>
+        <div class="theme-toggle">
+            <button id="themeToggle" class="btn-theme">
+                <span id="themeIcon">🌙</span>
+                <span>Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search stock symbol (e.g., AAPL, TSLA, IBM)" class="search-input">
+                <button id="searchBtn" class="btn-search">Search</button>
+            </div>
+            <div class="header-info">
+                <div class="market-status" id="marketStatus">
+                    <span class="status-dot"></span>
+                    <span>Market Open</span>
+                </div>
+                <div class="clock" id="clock">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboardPage">
+            <!-- Market Summary -->
+            <section class="market-summary">
+                <h3>Market Overview</h3>
+                <div class="summary-grid">
+                    <div class="summary-card glass">
+                        <h4>S&P 500</h4>
+                        <p class="price">4,783.45</p>
+                        <p class="change positive">+0.67%</p>
+                    </div>
+                    <div class="summary-card glass">
+                        <h4>Dow Jones</h4>
+                        <p class="price">37,545.33</p>
+                        <p class="change positive">+0.43%</p>
+                    </div>
+                    <div class="summary-card glass">
+                        <h4>NASDAQ</h4>
+                        <p class="price">15,234.89</p>
+                        <p class="change positive">+1.45%</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stock Details -->
+            <section class="stock-details" id="stockDetails">
+                <div class="stock-header">
+                    <div>
+                        <h2 id="stockSymbol">AAPL</h2>
+                        <p id="companyName">Apple Inc.</p>
+                    </div>
+                    <button id="addToWatchlist" class="btn-watchlist">⭐ Add to Watchlist</button>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card glass">
+                        <span class="label">Current Price</span>
+                        <span class="value" id="currentPrice">$0.00</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <span class="label">Change</span>
+                        <span class="value" id="priceChange">$0.00 (0.00%)</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <span class="label">Open</span>
+                        <span class="value" id="openPrice">$0.00</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <span class="label">High</span>
+                        <span class="value" id="highPrice">$0.00</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <span class="label">Low</span>
+                        <span class="value" id="lowPrice">$0.00</span>
+                    </div>
+                    <div class="metric-card glass">
+                        <span class="label">Previous Close</span>
+                        <span class="value" id="prevClose">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card glass">
+                        <h3>Price Trend (7 Days)</h3>
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                    <div class="chart-card glass">
+                        <h3>Trading Volume</h3>
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Watchlist Page -->
+        <div class="page" id="watchlistPage">
+            <section class="watchlist-section">
+                <h2>My Watchlist</h2>
+                <div id="watchlistContainer" class="watchlist-grid"></div>
+            </section>
+        </div>
+
+        <!-- News Page -->
+        <div class="page" id="newsPage">
+            <section class="news-section">
+                <h2>Market News</h2>
+                <div class="news-grid">
+                    <div class="news-card glass">
+                        <h3>Stock Market Reaches New Heights</h3>
+                        <p>Major indices continue upward trend as investors remain optimistic...</p>
+                        <span class="news-date">2 hours ago</span>
+                    </div>
+                    <div class="news-card glass">
+                        <h3>Tech Stocks Lead Market Rally</h3>
+                        <p>Technology sector shows strong performance with major gains...</p>
+                        <span class="news-date">5 hours ago</span>
+                    </div>
+                    <div class="news-card glass">
+                        <h3>Federal Reserve Announces Policy Update</h3>
+                        <p>New monetary policy decisions impact market sentiment...</p>
+                        <span class="news-date">1 day ago</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Loading stock data...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
